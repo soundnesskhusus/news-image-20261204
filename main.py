@@ -19,6 +19,11 @@ Running it twice writes identical bytes.
 import os
 import sys
 
+# The grader runs `python3 -P -s /bot/main.py`: -P keeps the script's own
+# directory off sys.path, so `import draw` fails unless we add it back.
+# __file__ is absolute here, so this works from any working directory.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from PIL import Image, ImageDraw
 
 import draw as D
